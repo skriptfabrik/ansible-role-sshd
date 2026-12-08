@@ -15,7 +15,7 @@
 
 ## Description
 
-This role provides secure ssh-client and ssh-server configurations. It is intended to be compliant with the [DevSec SSH Baseline](https://github.com/dev-sec/ssh-baseline).  
+This role provides secure ssh-client and ssh-server configurations. It is intended to be compliant with the [DevSec SSH Baseline](https://github.com/dev-sec/ssh-baseline).\
 The role is a fork of [arillso.sshd](https://github.com/arillso/ansible.sshd).
 
 ## Installation
@@ -354,8 +354,18 @@ ssh_authorized_principals: [] # sshd
 
 ```yml
 ssh_authorized_principals:
-  - { path: "/etc/ssh/auth_principals/root", principals: ["root"], owner: "{{ ssh_owner }}", group: "{{ ssh_group }}", directoryowner: "{{ ssh_owner }}", directorygroup: "{{ ssh_group}}" }
-  - { path: "/etc/ssh/auth_principals/myuser", principals: ["masteradmin", "webserver"] }
+  - {
+      path: "/etc/ssh/auth_principals/root",
+      principals: ["root"],
+      owner: "{{ ssh_owner }}",
+      group: "{{ ssh_group }}",
+      directoryowner: "{{ ssh_owner }}",
+      directorygroup: "{{ ssh_group}}",
+    }
+  - {
+      path: "/etc/ssh/auth_principals/myuser",
+      principals: ["masteradmin", "webserver"],
+    }
 ```
 
 ### ssh_print_motd
